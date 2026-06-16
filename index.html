@@ -8,17 +8,27 @@
   <title>少年野球 動画アーカイブ</title>
   <!-- スタイリングにTailwind CSSを使用 -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Reactの読み込み -->
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <!-- ブラウザ上でReact(JSX)を動かすためのBabel -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- ReactをESモジュールとして読み込むための設定（importエラーの根本的解決） -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime"
+      }
+    }
+  </script>
 </head>
 <body class="bg-slate-50 font-sans text-slate-800">
   <div id="root"></div>
 
-  <script type="text/babel">
-    const { useState, useEffect, useMemo } = React;
+  <!-- data-type="module" を指定し、importmap経由でReactを正しく読み込みます -->
+  <script type="text/babel" data-type="module">
+    import React, { useState, useEffect, useMemo } from 'react';
+    import { createRoot } from 'react-dom/client';
 
     // --- アイコンコンポーネント（Lucideアイコンの代わり） ---
     const Icon = ({ children, className = "w-6 h-6" }) => (
@@ -448,7 +458,7 @@
     };
 
     // Reactアプリケーションのレンダリング
-    const root = ReactDOM.createRoot(document.getElementById('root'));
+    const root = createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
 </body>
